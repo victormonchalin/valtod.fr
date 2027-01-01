@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demander un bulletin, Valtod</title>
+<meta name="description" content="Demander le bulletin carburants ou sécurité civile de votre département, un bulletin adapté à votre service, ou envoyer une suggestion.">
+<meta name="theme-color" content="#02081C">
+<link rel="canonical" href="https://valtod.fr/demander.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valtod">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://valtod.fr/demander.html">
+<meta property="og:title" content="Demander un bulletin, Valtod">
+<meta property="og:description" content="Demander le bulletin carburants ou sécurité civile de votre département, un bulletin adapté à votre service, ou envoyer une suggestion.">
+<meta property="og:image" content="https://valtod.fr/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><script src="js/debut.js"></script>
+<style>
+.tete{padding:clamp(130px,19vh,200px) var(--marge) 0}
+.tete .chapo{color:var(--casse);max-width:32em}
+#demande{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4.4vw,76px);align-items:start;padding-top:56px}
+fieldset{border:0;margin:0;padding:0}
+fieldset+fieldset{margin-top:46px}
+legend,.leg{padding:0;font-size:clamp(24px,1.9vw,32px);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin-bottom:18px}
+.aide{color:var(--pale);font-size:17px;margin:-10px 0 18px;max-width:36em}
+.choix3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.choix2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case{position:relative;display:block;cursor:pointer}
+.case input,.puce input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.case>span{display:flex;flex-direction:column;gap:5px;height:100%;padding:20px 20px 22px;border-radius:18px;background:rgba(15,42,120,.72);border:2px solid rgba(135,165,232,.38);transition:background-color .25s,border-color .25s,color .25s}
+.case svg.ic{width:34px;height:34px;margin-bottom:8px}
+.case b{font-weight:600;font-size:20px;line-height:1.2}
+.case small{font-size:16px;line-height:1.35;color:var(--pale);transition:color .25s}
+.case:hover>span,.puce:hover>span{border-color:var(--ciel)}
+.case input:checked+span{background:var(--casse);border-color:var(--casse);color:var(--marine)}
+.case input:checked+span small{color:var(--gris)}
+.case input:focus-visible+span,.puce input:focus-visible+span{outline:3px solid var(--surligne);outline-offset:3px}
+.puces{display:flex;flex-wrap:wrap;gap:9px}
+.puce{position:relative;display:block}
+.puce>span{display:block;padding:9px 16px;border-radius:22px;background:rgba(15,42,120,.72);border:1.5px solid rgba(135,165,232,.45);font-size:17px;font-weight:500;transition:background-color .2s,color .2s,border-color .2s}
+.puce input:checked+span{background:var(--surligne);border-color:var(--surligne);color:var(--encre)}
+.champ{display:block;font-weight:500;font-size:17px}
+.champ+.champ,.puces+.champ{margin-top:18px}
+.champ small{display:block;font-weight:400;font-size:16px;color:var(--pale)}
+.champ input,.champ textarea,.champ select{display:block;width:100%;margin-top:8px;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(135,165,232,.55);background:rgba(2,8,28,.55);font-size:18px;line-height:1.4}
+.champ textarea{min-height:120px;resize:vertical}
+.champ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9C9F0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:22px}
+.champ select option{background:#0F2A78;color:#fff}
+::placeholder{color:#8EA3D6;opacity:1}
+#carte{position:relative;max-width:560px;margin:22px auto 0;touch-action:manipulation}
+#carte path{fill:#1B3F9E;stroke:var(--nuit);stroke-width:16;cursor:pointer;transition:fill .15s}
+#carte path:hover{fill:var(--ciel)}
+#carte path.on{fill:var(--casse)}
+.nom-dep{position:absolute;left:0;top:0;pointer-events:none;z-index:2;white-space:nowrap}
+.nom-dep::before{content:none}
+.nom-dep{margin:-46px 0 0 0;translate:-50% 0;background:#DDE5F6;color:var(--marine);font-weight:600;font-size:16px;padding:5px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(2,8,28,.4)}
+.lettre{position:sticky;top:92px}
+.dest{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:16px;line-height:1.35;color:var(--pale)}
+.dest img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.dest b{display:block;color:var(--casse);font-weight:600;font-size:20px}
+.papier{background:#fff;color:var(--marine);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(2,8,28,.5);color-scheme:light}
+.papier dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:24px 28px 20px;border-bottom:1.5px solid var(--filet);font-size:17px}
+.papier dt{color:var(--gris)}.papier dd{font-weight:600;overflow-wrap:anywhere}
+#l-corps{padding:24px 28px 30px;white-space:pre-wrap;font-size:17px;line-height:1.5;min-height:200px;max-height:max(220px,100svh - 470px);overflow:auto;overflow-wrap:anywhere}
+#l-corps em{font-style:normal;background:#E4EAFA;color:var(--bleu);border-radius:5px;padding:0 .35em}
+.envoi{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.envoi .bouton{flex:1 1 auto;justify-content:center}
+#manque{margin-top:14px;font-size:17px;color:var(--pale)}#manque.pret{color:var(--casse);font-weight:600}
+.ensuite{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:44px}
+.ensuite li{border-top:2px solid var(--ciel);padding-top:20px}
+.ensuite i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--casse);color:var(--marine);margin-bottom:18px}
+.ensuite i svg{width:28px;height:28px}
+.ensuite h3{font-size:clamp(21px,1.7vw,28px);line-height:1.2}
+.ensuite p{color:var(--pale);margin-top:8px;max-width:26em}
+@media(max-width:1080px){#demande{grid-template-columns:1fr}.lettre{position:static}}
+@media(max-width:720px){.choix3,.choix2,.ensuite{grid-template-columns:1fr}.case>span{padding:16px 18px;display:grid;grid-template-columns:34px 1fr;column-gap:16px;align-items:center}.case svg.ic{grid-row:1/3;margin:0}.papier dl,#l-corps{padding-inline:20px}}
+</style></head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<canvas id="fond" aria-hidden="true"></canvas>
+
+<header class="barre">
+<a class="logo" href="index.html" aria-label="Valtod, accueil"><svg viewBox="0 0 811 216" fill="currentColor" aria-hidden="true"><path d="M0 72h37l38 92 38-92h37L88 216H62z"/><path fill-rule="evenodd" d="M154 144a75 75 0 1 0 150 0 75 75 0 1 0-150 0zm33 0a42 42 0 1 1 84 0 42 42 0 1 1-84 0z"/><path d="M271 72h33v144h-33zM335 0h33v216h-33zM420 14h33v202h-33zM388 72h97v30h-97z"/><path fill-rule="evenodd" d="M495 144a75 75 0 1 0 150 0 75 75 0 1 0-150 0zm33 0a42 42 0 1 1 84 0 42 42 0 1 1-84 0zM661 144a75 75 0 1 0 150 0 75 75 0 1 0-150 0zm33 0a42 42 0 1 1 84 0 42 42 0 1 1-84 0z"/><path d="M778 0h33v216h-33z"/></svg></a>
+<nav class="liens" aria-label="Menu principal"><a href="fonctionnement.html">Fonctionnement</a><a href="carburants.html">Carburants</a><a href="securite-civile.html">Sécurité civile</a><a href="installer.html">Installer en interne</a></nav>
+<div class="fin"><a class="bouton" href="demander.html" aria-current=page><span class="long">Demander un bulletin</span><span class="court">Demander</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" style="stroke-width:4.5"><path d="M9 24h30M27 12l12 12-12 12"/></svg></a><button class="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div>
+</header>
+
+<main id="contenu">
+<section class="tete" data-fond="S .80"><div class="large">
+<h1 class="t1 monte">Demander un bulletin</h1>
+<p class="chapo doux">C’est gratuit. Faites vos choix : la page rédige le courriel, il ne reste qu’à l’envoyer depuis votre messagerie.</p>
+</div></section>
+
+<section class="bloc" data-fond="S .98" style="padding-top:0"><form id="demande" data-mode="departement" autocomplete="on">
+<div>
+<fieldset><legend>Que cherchez-vous ?</legend><div class="choix3">
+<label class="case"><input type="radio" name="mode" value="departement" checked><span data-ic="envoi"><b>Le bulletin de mon département</b><small>La version complète, réglée sur votre territoire</small></span></label>
+<label class="case"><input type="radio" name="mode" value="service"><span data-ic="filtre"><b>Un bulletin pour mon service</b><small>Vos rubriques, dans votre ordre</small></span></label>
+<label class="case"><input type="radio" name="mode" value="suggestion"><span data-ic="liste"><b>Une suggestion</b><small>Une idée, une donnée qui manque, une erreur</small></span></label>
+</div></fieldset>
+
+<fieldset data-pour="departement"><legend>Quel bulletin ?</legend><div class="choix2">
+<label class="case"><input type="checkbox" name="bulletin" value="carburants" checked><span data-ic="pompe"><b>Carburants</b><small>Prix moyens, écarts, stations en rupture</small></span></label>
+<label class="case"><input type="checkbox" name="bulletin" value="sécurité civile" checked><span data-ic="bouclier"><b>Sécurité civile</b><small>Vigilance, crues, routes, air, réseaux, santé</small></span></label>
+</div></fieldset>
+
+<fieldset data-pour="service" hidden><legend>Quel service ?</legend><div class="puces"><label class="puce"><input type="radio" name="service" value="sdis" checked><span>SDIS</span></label><label class="puce"><input type="radio" name="service" value="ddt"><span>DDT ou DDTM</span></label><label class="puce"><input type="radio" name="service" value="gendarmerie"><span>Gendarmerie</span></label><label class="puce"><input type="radio" name="service" value="prefecture"><span>Préfecture</span></label><label class="puce"><input type="radio" name="service" value="autre"><span>Autre</span></label></div>
+<label class="champ" id="autre-service" hidden>Nom du service<input type="text" id="nom-service" placeholder="Agence régionale de santé, conseil départemental…"></label></fieldset>
+
+<fieldset data-pour="service" hidden><legend>Quelles rubriques ?</legend><p class="aide">Une sélection de départ selon le service. Cochez, décochez.</p><div class="puces" id="rubriques"></div>
+<label class="champ">Ce qui manque <small>Une autre source, un seuil, un secteur précis</small><textarea id="plus" rows="3"></textarea></label></fieldset>
+
+<fieldset data-pour="departement service"><legend>Quel département ?</legend>
+<label class="champ"><span class="lu">Département</span><select id="dep" style="margin-top:0"><option value="">Choisir dans la liste ou sur la carte</option></select></label>
+<p id="note-dep" class="aide" style="margin:14px 0 0" hidden></p>
+<div id="carte"></div></fieldset>
+
+<fieldset data-pour="suggestion" hidden><legend>Votre suggestion</legend>
+<label class="champ"><span class="lu">Message</span><textarea id="idee" rows="6" style="margin-top:0" placeholder="Il serait utile de…"></textarea></label></fieldset>
+
+<fieldset><legend>Qui êtes-vous ?</legend>
+<label class="champ">Nom et fonction<input type="text" id="qui" autocomplete="name"></label>
+<label class="champ" data-pour="departement service">Adresse de réception <small>De préférence l’adresse fonctionnelle du service</small><input type="text" id="ou" inputmode="email" autocomplete="email"></label></fieldset>
+</div>
+
+<aside class="lettre" aria-label="Aperçu du courriel">
+<div class="dest"><img src="img/victor-monchalin.webp" width="320" height="320" alt=""><p>Vous écrivez à<b>Victor Monchalin</b>créateur de Valtod</p></div>
+<div class="papier"><dl><dt>À</dt><dd>contact@valtod.fr</dd><dt>Objet</dt><dd id="l-objet"></dd></dl><div id="l-corps"></div></div>
+<p id="manque" aria-live="polite"></p>
+<div class="envoi"><a class="bouton" id="ouvrir" href="mailto:contact@valtod.fr">Ouvrir dans ma messagerie<svg class="ic" viewBox="0 0 48 48" aria-hidden="true" style="stroke-width:4.5"><path d="M9 24h30M27 12l12 12-12 12"/></svg></a><button type="button" class="bouton creux" id="copier" aria-label="Copier le message"><span>Copier</span></button></div>
+<p class="petit" style="margin-top:16px">Cette page n’enregistre rien et n’envoie rien toute seule. Vos coordonnées servent à vous répondre et à vous envoyer le bulletin : voir <a class="lien" href="confidentialite.html" style="color:var(--casse)">Confidentialité</a>.</p>
+</aside>
+</form></section>
+
+<section class="bloc" data-fond="S .98" style="padding-top:60px"><div class="large">
+<h2 class="t2 monte">Et ensuite ?</h2>
+<ol class="ensuite">
+<li class="doux"><i data-ic="filtre"></i><h3>Je règle le département</h3><p>Communes, cours d’eau surveillés, <span class="nc">stations-service</span>, arrondissements.</p></li>
+<li class="doux" style="--r:.1s"><i data-ic="controle"></i><h3>Vous relisez un essai</h3><p>Vous recevez un premier bulletin et vous me dites ce qui ne va pas.</p></li>
+<li class="doux" style="--r:.2s"><i data-ic="envoi"></i><h3>Le bulletin part chaque matin</h3><p>Vers 7 h, <span class="nc">week-end</span> compris. Pour l’arrêter, il suffit d’y répondre.</p></li>
+</ol>
+<p class="petit doux" style="margin-top:44px">Vous préférez le produire vous-mêmes ? <a class="lien" href="installer.html" style="color:var(--casse)">Installer Valtod en interne</a></p>
+</div></section>
+</main>
+
+<footer class="pied" data-fond="S .16" data-etroit="S .62">
+<div class="logo-fin"><svg viewBox="0 0 811 216" fill="currentColor" aria-hidden="true"><path d="M0 72h37l38 92 38-92h37L88 216H62z"/><path fill-rule="evenodd" d="M154 144a75 75 0 1 0 150 0 75 75 0 1 0-150 0zm33 0a42 42 0 1 1 84 0 42 42 0 1 1-84 0z"/><path d="M271 72h33v144h-33zM335 0h33v216h-33zM420 14h33v202h-33zM388 72h97v30h-97z"/><path fill-rule="evenodd" d="M495 144a75 75 0 1 0 150 0 75 75 0 1 0-150 0zm33 0a42 42 0 1 1 84 0 42 42 0 1 1-84 0zM661 144a75 75 0 1 0 150 0 75 75 0 1 0-150 0zm33 0a42 42 0 1 1 84 0 42 42 0 1 1-84 0z"/><path d="M778 0h33v216h-33z"/></svg></div>
+<p class="sigle"><span class="lu">Veille et alertes territoriales en open data</span><span aria-hidden="true"><b>V</b>eille et <b>AL</b>ertes <b>T</b>erritoriales en <b>O</b>pen <b>D</b>ata</span></p>
+<div class="qui"><img src="img/victor-monchalin.webp" width="320" height="320" alt="Portrait de Victor Monchalin"><div><b>Victor Monchalin</b>Créateur de Valtod<br><span>Initiative personnelle, sans caractère officiel</span></div></div>
+<div class="contacts"><a class="bouton" href="mailto:contact@valtod.fr">contact@valtod.fr</a><a class="bouton creux" href="https://www.linkedin.com/in/victormonchalin/" target="_blank" rel="noopener">LinkedIn</a></div>
+<p class="sources">Données : ministère de l’Économie (Licence Ouverte), Météo-France, Vigicrues, Hub’Eau, VigiEau, Bison Futé, RTE, ODRÉ, ASNR, Arcep, Santé publique France, INSEE, BCSF-Rénass (licence CC BY 4.0) et IPGP, USGS, NHC, GDACS. Prix <span class="nc">2016-2026</span> : Commission européenne. Fonds de carte : IGN Admin Express. Qualité de l’air : Atmo France et AASQA (licence ODbL). Types de station : © contributeurs OpenStreetMap.</p>
+<p class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></p>
+</footer>
+
+<script src="js/fond.js"></script>
+<script src="js/site.js"></script>
+<script src="js/donnees-france.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/demande.js"></script>
+<script src="js/visites.js" async></script>
+</body>
+</html>
